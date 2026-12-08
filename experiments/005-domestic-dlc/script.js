@@ -402,11 +402,108 @@ async function downloadQuestCardAsJpg(
             height: card.offsetHeight
         });
 
-        const link = document.createElement("a");
+        const blob = await new Promise(resolve => {
+    canvas.toBlob(resolve, "image/jpeg", 0.95);
+});
 
-        link.href = canvas.toDataURL("image/jpeg", 0.95);
-        link.download = "domestic-dlc-quest.jpg";
-        link.click();
+if (!blob) {
+    throw new Error("Image generation failed.");
+}
+
+const imageUrl = URL.createObjectURL(blob);
+
+const isMobile = /iPhone|iPad|iPod|Android/i
+    .test(navigator.userAgent);
+
+if (isMobile) {
+
+    const preview = document.createElement("dialog");
+
+    preview.style.cssText = `
+        width: 92%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow: auto;
+        padding: 16px;
+        border: 1px solid var(--accent);
+        border-radius: 12px;
+        background: var(--panel);
+        color: var(--text);
+    `;
+
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.style.width = "100%";
+    image.alt = "Your Domestic DLC quest card";
+
+    const shareButton = document.createElement("button");
+    shareButton.textContent = "Save / Share Image";
+
+    const instructions = document.createElement("p");
+    instructions.textContent =
+        "You can also press and hold the image to save it.";
+
+    const closeButton = document.createElement("button");
+    closeButton.textContent = "Close";
+
+    shareButton.onclick = async () => {
+
+        const file = new File(
+            [blob],
+            "domestic-dlc-quest.jpg",
+            { type: "image/jpeg" }
+        );
+
+        try {
+            if (
+                navigator.share &&
+                navigator.canShare?.({ files: [file] })
+            ) {
+                await navigator.share({ files: [file] });
+            } else {
+                instructions.textContent =
+                    "Press and hold the image to save it.";
+            }
+
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                instructions.textContent =
+                    "Press and hold the image to save it.";
+            }
+        }
+    };
+
+    closeButton.onclick = () => preview.close();
+
+    preview.addEventListener("close", () => {
+        preview.remove();
+        URL.revokeObjectURL(imageUrl);
+    }, { once: true });
+
+    preview.append(
+        image,
+        shareButton,
+        instructions,
+        closeButton
+    );
+
+    document.body.appendChild(preview);
+    preview.showModal();
+
+} else {
+
+    const link = document.createElement("a");
+    link.href = imageUrl;
+    link.download = "domestic-dlc-quest.jpg";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(imageUrl);
+    }, 60000);
+}
 
     } catch (error) {
         alert("Quest export failed. Please try again.");
