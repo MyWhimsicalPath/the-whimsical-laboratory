@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domestic DLC™ — Real Life Side Quests</title>
+    <meta name="description" content="Send real-life side quests to your favourite humans. Relationships come with additional content.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- For JPG download -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body data-theme="cyberpunk">
+
+    <header>
+        <p class="eyebrow">THE WHIMSICAL LABORATORY</p>
+        <h1>DOMESTIC <span>DLC™</span></h1>
+        <p class="tagline">Because apparently saying “can you do me a favour?” was too simple.</p>
+    </header>
+
+    <main>
+
+        <!-- QUEST CREATOR -->
+        <section id="creator" class="panel">
+            <p class="system-label">MISSION CONTROL</p>
+            <h2>Assign a completely reasonable mission</h2>
+
+            <form id="quest-form">
+                <label for="sender">Quest giver</label>
+                <input id="sender" maxlength="40" placeholder="Your name">
+
+                <label for="recipient">Assigned to</label>
+                <input id="recipient" maxlength="40" placeholder="Your favourite human">
+
+<label for="quest-icon">Quest icon (optional)</label>
+
+<select id="quest-icon">
+    <option value="">No icon</option>
+    <option value="☕">☕ Caffeine emergency</option>
+    <option value="🍫">🍫 Emotional support chocolate</option>
+    <option value="🍳">🍳 Culinary operations</option>
+    <option value="🍕">🍕 Essential provisions</option>
+    <option value="🛒">🛒 Supply run</option>
+    <option value="🧺">🧺 Laundry warfare</option>
+    <option value="🧹">🧹 Domestic combat</option>
+    <option value="💌">💌 Affection deployment</option>
+    <option value="🌷">🌷 Romantic nonsense</option>
+    <option value="🎮">🎮 Gaming business</option>
+    <option value="📚">📚 Intellectual endeavours</option>
+    <option value="🐈">🐈 Feline affairs</option>
+    <option value="💀">💀 Questionable decisions</option>
+    <option value="⚔️">⚔️ Heroic undertaking</option>
+    <option value="👑">👑 Royal demands</option>
+    <option value="🛡️">🛡️ Noble service</option>
+    <option value="🎯">🎯 Classified business</option>
+    <option value="🚨">🚨 Unnecessary emergency</option>
+    <option value="🦆">🦆 Unexplained duck activity</option>
+    <option value="🐸">🐸 Suspicious amphibian business</option>
+    <option value="✨">✨ General shenanigans</option>
+</select>
+
+                <label for="quest-title">Quest title</label>
+                <input id="quest-title" maxlength="80"
+                    placeholder="Operation: Snack Acquisition"
+                    required>
+
+                <label for="objective">Mission objective</label>
+                <textarea id="objective" maxlength="500"
+                    placeholder="Bring me chocolate. The situation is critical."
+                    required></textarea>
+
+                <label for="reward">Quest reward</label>
+                <input id="reward" maxlength="120" placeholder="+100 affection XP">
+
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty">
+                    <option>Easy</option>
+                    <option selected>Normal</option>
+                    <option>Hard</option>
+                    <option>Legendary</option>
+                    <option>Emotionally demanding</option>
+                </select>
+
+                <label for="theme">Game mode</label>
+                <select id="theme">
+                    <option value="cyberpunk">⚡ Night City</option>
+                    <option value="fantasy">⚔️ Medieval RPG</option>
+                    <option value="classified">🎯 Classified Ops</option>
+                    <option value="cosy">🌷 Cosy Quest</option>
+                </select>
+
+                <button type="submit" class="primary">
+                    Generate Side Quest
+                </button>
+            </form>
+
+            <div id="share-panel" hidden>
+                <h3>Your nonsense has been successfully weaponised.</h3>
+
+                <input id="share-link" readonly aria-label="Shareable quest link">
+
+                <button id="copy-link">Copy Quest Link</button>
+                <button id="share-button">Share Quest</button>
+                <button id="open-quest-link">Open Quest Card</button>
+                <button id="download-sender-card">
+                    ↓ Download Quest as JPG
+                </button>
+                
+
+                <p id="copy-status" role="status"></p>
+            </div>
+        </section>
+
+        <!-- QUEST RECEIVER -->
+        <section id="receiver" class="panel" hidden>
+            <div id="quest-card">
+                <p id="quest-status" class="system-label">NEW SIDE QUEST</p>
+
+                <h2 id="display-title"></h2>
+
+                <p id="display-sender"></p>
+                <p id="display-recipient"></p>
+                <p id="display-appreciation" class="appreciation-line"></p>
+
+                <div class="quest-block">
+                    <h3>MISSION OBJECTIVE</h3>
+                    <p id="display-objective"></p>
+                </div>
+
+                <div class="quest-block">
+                    <h3>DIFFICULTY</h3>
+                    <p id="display-difficulty"></p>
+                </div>
+
+                <div class="quest-block">
+                    <h3>REWARD</h3>
+                    <p id="display-reward"></p>
+                </div>
+
+                <p id="mission-message" role="status"></p>
+            </div>
+
+            <div id="quest-actions">
+                <button id="accept-quest" class="primary">Accept Mission</button>
+                <button id="decline-quest">Risk the Consequences</button>
+                <button id="complete-quest" hidden>Complete Mission</button>
+            </div>
+
+            <div id="report-actions" hidden>
+                <button id="share-report">Share Mission Report</button>
+                <button id="download-card">Download Quest as JPG</button>
+            </div>
+
+            <a href="./" class="create-own">Create another absurd little mission</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with love, JavaScript and questionable domestic management practices.</p>
+        <p>Domestic DLC™ · The Whimsical Laboratory · 2026</p>
+        <p>No accounts. No tracking. Just quests.</p>
+        <a href="../../">Return to the Laboratory</a>
+    </footer>
+
+</body>
+</html>
