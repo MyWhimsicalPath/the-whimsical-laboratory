@@ -304,7 +304,6 @@ async function downloadQuestCardAsJpg(
     quest = currentQuest,
     outcome = currentOutcome
 ) {
-    alert("Image export started!");
     
     if (!quest) return;
 
