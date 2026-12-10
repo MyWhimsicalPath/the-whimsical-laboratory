@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pocket Arcana — The Spell Jar Workshop</title>
+  <link rel="stylesheet" href="style.css?v=073" />
+<style id="mobile-icon-and-preview-guard">
+.coven-skull-art{display:inline-block!important;width:1.12em!important;height:1.12em!important;max-width:1.12em!important;max-height:1.12em!important;vertical-align:-.2em;flex:none}
+.coven-skull .coven-skull-art{width:88px!important;height:88px!important;max-width:88px!important;max-height:88px!important}
+.image-export-dialog{box-sizing:border-box;border:1px solid #bca88b;border-radius:12px;width:min(560px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:85dvh;padding:0;background:#fbf3e5;color:#332923;overflow:auto;box-shadow:0 12px 70px #23141288}
+.image-export-dialog::backdrop{background:#241820b8}
+.export-sheet{padding:16px;text-align:center;position:relative}
+.export-sheet h2{font:600 26px/1.2 Georgia,serif;margin:20px 30px 12px}
+.export-sheet p{font-size:13px;line-height:1.5;color:#745b51}
+.export-close{position:absolute;right:10px;top:8px;font-size:26px;border:0;background:transparent;color:#6b4653}
+.export-image-wrap{max-width:300px;width:100%;margin:12px auto;border:1px solid #d5c3a9;background:#eee1c9;padding:5px;border-radius:6px;box-sizing:border-box}
+.export-image-wrap img{display:block;width:auto;max-width:100%;height:auto;max-height:34dvh;object-fit:contain;margin:auto;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.export-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+@media(max-width:600px){.image-export-dialog{max-height:82dvh}.export-buttons{flex-direction:column}.export-buttons button{width:100%}.export-sheet{padding:13px}}
+</style>
+</head>
+<body>
+  <header class="topbar"><span class="brand">✧ THE POCKET ARCANA</span><span class="edition">a little magic, bottled by hand</span></header>
+  <nav class="department-nav" aria-label="Pocket Arcana departments"><button class="dept-tab active" data-department="apothecary" aria-pressed="true">✧ The Apothecary</button><button class="dept-tab" data-department="coven" aria-pressed="false"><svg class="coven-skull-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19C16 9 23 5 32 5s16 4 16 14c0 8-4 12-9 16v9H25v-9c-5-4-9-8-9-16Z"/><ellipse cx="25" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><ellipse cx="39" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><path d="m32 32-3 5h6l-3-5ZM26 44v7m6-7v7m6-7v7M13 44 51 58M51 44 13 58"/></svg> Coven's Complaints Department</button><button class="dept-tab" data-department="oracle" aria-pressed="false">☾ The Daily Oracle</button><button class="dept-tab" data-department="cube" aria-pressed="false">⬡ The Decision Cube</button></nav>
+  <main>
+    <section class="intro" id="apothecary-intro"><div class="eyebrow">✦ THE POCKET ARCANA ✦</div><h1>The Spell Jar <em>Workshop</em></h1><p>A tiny apothecary for intentions, folklore and beautiful little rituals.</p></section>
+    <section class="workspace" id="apothecary-workspace">
+      <aside class="panel recipes"><h2>Choose your path</h2><p class="hint">Choose a recipe, or improvise. The Coven will cope.</p>
+        <button class="recipe active" data-recipe="free"><span>✦ Free crafting</span><small>A blank little universe</small></button>
+        <button class="recipe" data-recipe="love"><span>♡ A Tender Heart</span><small>Love & self-love</small></button>
+        <button class="recipe" data-recipe="protection"><span>✧ The Guardian</span><small>Protection & boundaries</small></button>
+        <button class="recipe" data-recipe="prosperity"><span>☼ The Golden Door</span><small>Prosperity & opportunity</small></button>
+        <button class="recipe" data-recipe="calm"><span>☾ A Quiet Mind</span><small>Calm & clarity</small></button>
+        <p id="recipe-note" class="recipe-note">Select ingredients on the right to fill your jar.</p>
+      </aside>
+      <section class="workbench" aria-label="Interactive spell jar">
+        <div class="moon">☽</div><div class="sparkle one">✧</div><div class="sparkle two">✧</div>
+        <svg class="jar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 420" role="img" aria-label="Glass bottle that fills with the selected ingredients">
+          <defs><clipPath id="jar-clip"><path d="M113 53 V98 C113 110 64 126 64 153 V352 Q64 382 94 382 H216 Q246 382 246 352 V153 C246 126 197 110 197 98 V53 Z"/></clipPath><linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#c6afa0" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".025"/><stop offset="1" stop-color="#a59a8f" stop-opacity=".16"/></linearGradient></defs>
+          <ellipse cx="155" cy="391" rx="103" ry="13" fill="#71634e" opacity=".14"/>
+          <path d="M113 53 V98 C113 110 64 126 64 153 V352 Q64 382 94 382 H216 Q246 382 246 352 V153 C246 126 197 110 197 98 V53 Z" fill="url(#glass)" stroke="#786656" stroke-width="1.7"/>
+          <g id="ingredients-inside" clip-path="url(#jar-clip)"></g>
+          <g id="paper-scroll" class="hidden" transform="translate(111 287) rotate(-13 39 15)">
+            <ellipse cx="39" cy="37" rx="41" ry="6" fill="#5b4636" opacity=".14"/>
+            <rect x="3" y="3" width="76" height="25" rx="8" fill="#ead5a9" stroke="#967752" stroke-width="1.4"/>
+            <path d="M9 6 Q19 2 28 6 L69 6 Q75 8 73 12 L73 23 Q64 27 53 24 L16 24 Q9 23 9 18Z" fill="#f9ebc8" opacity=".9"/>
+            <ellipse cx="7" cy="15" rx="7" ry="13" fill="#d9bc86" stroke="#967752" stroke-width="1.5"/>
+            <ellipse cx="7" cy="15" rx="3.2" ry="8.5" fill="#ead5a9" stroke="#a58b60" stroke-width="1"/>
+            <path d="M39 3 V29 M44 3 V29" stroke="#7d394e" stroke-width="3.5"/>
+            <path d="M41 24 Q29 36 27 30 M41 24 Q52 36 57 29" fill="none" stroke="#7d394e" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <path d="M87 169 V344 Q87 360 99 365" stroke="white" stroke-width="10" stroke-linecap="round" opacity=".53" fill="none"/>
+          <path d="M228 176 V349" stroke="white" stroke-width="4" stroke-linecap="round" opacity=".27"/>
+          <path d="M113 53 H197 V94 H113Z" fill="#f0e2c6" opacity=".24" stroke="#6b594a" stroke-width="2"/>
+          <g id="cork" class="hidden">
+            <path d="M112 55 L117 23 Q155 17 193 23 L198 55Z" fill="#b58a61" stroke="#816144" stroke-width="1.7"/>
+            <path d="M120 26 Q155 20 189 26" fill="none" stroke="#e8c89c" stroke-width="3" opacity=".65"/>
+            <g fill="#9d7955" opacity=".32"><circle cx="132" cy="35" r=".8"/><circle cx="164" cy="29" r=".9"/><circle cx="181" cy="43" r=".7"/><circle cx="147" cy="46" r=".6"/></g>
+            <path d="M113 78 Q155 84 197 78 M113 83 Q155 89 197 83 M113 88 Q155 94 197 88" stroke="#b08b51" stroke-width="2.6" fill="none"/>
+            <path d="M194 83 Q207 87 209 110" stroke="#b08b51" stroke-width="1.5" fill="none"/>
+            <g transform="translate(209 115)"><circle r="10" fill="#c6a066" stroke="#715639" stroke-width="1.4"/><path d="M0 -7 L2.1 -2.2 L7 -2.1 L3.2 1.1 L4.5 6 L0 3.2 L-4.5 6 L-3.2 1.1 L-7 -2.1 L-2.1 -2.2Z" fill="#f7e3a9"/></g>
+          </g>
+          <g id="wax" class="hidden">
+            <path id="wax-shape" d="M108 18 Q122 11 155 12 Q188 11 202 18 L202 56 Q205 67 198 79 Q195 87 190 79 L187 59 Q184 57 182 66 L181 98 Q178 113 171 99 L168 60 Q164 56 160 64 L157 78 Q153 88 149 76 L147 62 Q142 58 140 65 L137 88 Q133 100 129 87 L127 60 Q122 57 120 65 L118 76 Q112 84 110 69Z" fill="#812f45" stroke="#632a3d" stroke-width="1.2"/>
+            <path d="M119 21 Q147 13 178 19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22"/>
+            <circle id="wax-stamp" cx="155" cy="43" r="13" fill="#812f45" stroke="#e9c994" stroke-width="1.8"/>
+            <path d="M155 33 L157.8 40 L165 40.2 L159.4 45 L161.7 52 L155 48 L148.3 52 L150.6 45 L145 40.2 L152.2 40Z" fill="#e9c994" opacity=".85"/>
+          </g>
+        </svg>
+        <div class="jar-label" id="jar-label">An Untitled Intention</div>
+        <p id="jar-count" class="hint">The jar is waiting.</p>
+        <div class="actionbar"><button id="empty-btn" class="button secondary">Start over</button><button id="cork-btn" class="button secondary">Cork the matter</button><button id="seal-btn" class="button accent">Seal the affair</button></div>
+        <div class="actionbar secondary-actions"><button id="read-wish-btn" class="button secondary" disabled>✉ Read the paper slip</button><button id="download-btn" class="button download">↓ Download keepsake PNG</button></div>
+      </section>
+      <aside class="panel supplies"><h2>The ingredient shelf</h2><p class="hint">Choose your accomplices. Tap one below to dismiss it.</p>
+        <div class="tabs" id="tabs"><button class="active" data-category="all">All</button><button data-category="herbs">Herbs</button><button data-category="flowers">Flowers</button><button data-category="crystals">Crystals</button><button data-category="extras">Extras</button></div>
+        <div id="ingredient-grid" class="ingredient-grid"></div>
+        <h3>Inside your jar</h3><div id="selected-items" class="selected-items"><i>Not a single mysterious object... yet.</i></div>
+        <label for="jar-name">Name your intention</label><input id="jar-name" maxlength="60" placeholder="A little courage, perhaps..." />
+        <label for="jar-wish">A paper slip, for your wish</label><textarea id="jar-wish" rows="3" maxlength="240" placeholder="What would you like to invite into your life?"></textarea><p class="hint paper-hint">Write a wish and a rolled parchment will appear in the jar. You can read it again whenever you reopen a saved jar.</p>
+        <label for="wax-color">Wax colour</label><select id="wax-color"><option value="#812f45">Oxblood</option><option value="#566747">Sage</option><option value="#aa8250">Gold</option><option value="#70608e">Lavender</option><option value="#252735">Midnight</option><option value="#ba7189">Rose</option></select>
+        <label for="export-style">Your keepsake style</label>
+        <select id="export-style"><option value="sealed">The Sealed Wish · private card</option><option value="revealed">The Open Letter · wish shown</option></select>
+        <p class="hint paper-hint">Download your keepsake with your wish hidden or revealed. Your words stay private unless you choose The Open Letter.</p><button id="save-btn" class="button accent full">✦ Save to your shelf</button><div id="feedback" role="status" aria-live="polite"></div>
+      </aside>
+    </section>
+    <section class="archive" id="apothecary-archive"><div><div class="eyebrow">COLLECTED WONDERS</div><h2>Your little shelf</h2><p class="hint">Saved in this browser on this device; downloads are yours to keep.</p></div><div id="saved-jars" class="saved-jars"></div></section>
+    <section id="coven-department" class="coven-department hidden" aria-labelledby="coven-title">
+  <div class="coven-intro"><div class="eyebrow">OFFICE OF PETTY AFFAIRS</div><div class="coven-emblem" aria-hidden="true">☾ <svg class="coven-skull-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19C16 9 23 5 32 5s16 4 16 14c0 8-4 12-9 16v9H25v-9c-5-4-9-8-9-16Z"/><ellipse cx="25" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><ellipse cx="39" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><path d="m32 32-3 5h6l-3-5ZM26 44v7m6-7v7m6-7v7M13 44 51 58M51 44 13 58"/></svg> ✧</div><h1 id="coven-title">The Coven's <em>Complaints Department</em></h1><p>All grievances are taken seriously. Their owners, considerably less so.</p></div>
+  <div class="coven-layout">
+   <section class="coven-form-panel" aria-labelledby="complaint-heading"><div class="stamp-line">FORM C-01 <span>OFFICIAL (MORE OR LESS)</span></div><h2 id="complaint-heading">Submit your grievance</h2><p class="hint">The Coven reads the category, not your mind. Select the offence and we'll deliver an appropriately excessive verdict.</p>
+    <label for="complaint-category">Nature of the alleged nonsense</label><select id="complaint-category">
+    <option value="humanity">Humanity behaving suspiciously</option><option value="work">Meetings & administrative crimes</option><option value="inconvenience">Everyday inconveniences</option><option value="existential">Unclassified existential nonsense</option></select>
+    <label for="complaint-text">Statement of grievance</label><textarea id="complaint-text" rows="6" maxlength="420" placeholder="I wish to formally complain about…"></textarea><div class="character-counter"><span>No identifying information needed. Your complaint isn't submitted to a server.</span><span id="complaint-count">0 / 420</span></div>
+    <button id="submit-grievance" class="button accent coven-main-btn"><svg class="coven-skull-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19C16 9 23 5 32 5s16 4 16 14c0 8-4 12-9 16v9H25v-9c-5-4-9-8-9-16Z"/><ellipse cx="25" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><ellipse cx="39" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><path d="m32 32-3 5h6l-3-5ZM26 44v7m6-7v7m6-7v7M13 44 51 58M51 44 13 58"/></svg> Submit to the Coven</button>
+   </section>
+   <section class="coven-verdict-panel" aria-live="polite" aria-label="The Coven's verdict"><div class="verdict-decoration">✦ ☾ ✦</div><div class="eyebrow">THE OFFICE OF HIGHLY QUESTIONABLE JUSTICE</div><h2 id="verdict-title">Awaiting something to be offended by</h2><div id="verdict-placeholder"><div class="coven-skull" aria-hidden="true"><svg class="coven-skull-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19C16 9 23 5 32 5s16 4 16 14c0 8-4 12-9 16v9H25v-9c-5-4-9-8-9-16Z"/><ellipse cx="25" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><ellipse cx="39" cy="26" rx="4.7" ry="5" fill="currentColor" stroke="none"/><path d="m32 32-3 5h6l-3-5ZM26 44v7m6-7v7m6-7v7M13 44 51 58M51 44 13 58"/></svg></div><p>Our clerks are idle, which is an unnatural and temporary condition.</p></div>
+    <div id="verdict-result" class="hidden"><p class="case-ref" id="case-ref"></p><p class="verdict-label">THE GRIEVANCE</p><p class="quoted-complaint" id="quoted-complaint"></p><div class="thin-rule"></div><p class="verdict-label">OFFICIAL RULING</p><p class="ruling" id="ruling"></p><p class="case-foot">CASE STATUS: RESOLVED TO THE COVEN'S SATISFACTION. YOURS IS NOT GUARANTEED.</p>
+     <div class="coven-actions"><button class="button secondary" id="appeal-verdict">↻ Appeal ruling</button><button class="button download" id="download-verdict">↓ Download verdict PNG</button><button class="button secondary" id="bottle-grievance">✧ Bottle this grievance</button></div><p id="coven-feedback" role="status" class="hint"></p>
+    </div>
+   </section>
+  </div>
+  <p class="coven-disclaimer">The verdicts are prewritten comedy chosen by category. No curses have been filed against actual people, pending approval from Legal.</p>
+ </section>
+    <section id="oracle-department" class="oracle-department hidden" aria-labelledby="oracle-title">
+      <div class="oracle-intro"><div class="eyebrow">OFFICE OF IMPROBABLE ENCOURAGEMENT</div><div class="oracle-symbol" aria-hidden="true">☾ ✦ ☼</div><h1 id="oracle-title">The Daily Dose of <em>Dubious Magic</em></h1><p>One sincere little blessing. One spectacularly unreliable prophecy.</p></div>
+      <div class="oracle-layout">
+        <section class="oracle-cabinet" aria-label="Daily oracle envelope">
+          <div class="oracle-sky" aria-hidden="true">✦ &nbsp; ☾ &nbsp; ✧</div>
+          <div class="oracle-envelope" aria-hidden="true"><div class="envelope-flap"></div><span class="envelope-seal">✶</span></div>
+          <div class="oracle-date" id="oracle-date">A private dispatch from the universe</div>
+          <button id="oracle-draw" class="button accent">✦ Draw my Oracle message</button>
+          <p class="hint">Everyone draws their own combination. Keep yours, or request a fresh delivery. The Oracle denies favouritism.</p>
+        </section>
+        <section class="oracle-letter" aria-live="polite">
+          <div class="eyebrow">CORRESPONDENCE FROM THE COSMOS</div>
+          <div id="oracle-unopened"><div class="oracle-unopened-symbol" aria-hidden="true">✉</div><h2>One letter awaits your attention.</h2><p>No urgency. The universe has already missed three deadlines.</p></div>
+          <div id="oracle-opened" class="hidden">
+            <div class="oracle-card-symbol" id="oracle-symbol" aria-hidden="true">☾</div>
+            <h2 id="oracle-card-title"></h2>
+            <div class="oracle-rule"></div><div class="oracle-kicker">A LITTLE GOODNESS</div>
+            <p class="oracle-blessing" id="oracle-blessing"></p>
+            <div class="oracle-rule"></div><div class="oracle-kicker">THE UNHINGED FOOTNOTE</div>
+            <p class="oracle-joke" id="oracle-joke"></p>
+            <div class="oracle-signoff">Filed with affection and questionable authority.</div>
+            <button id="oracle-download" class="button download">↓ Download my Oracle PNG</button>
+            <button id="oracle-copy" class="button secondary">Copy my message</button>
+          </div>
+          <p class="oracle-feedback" id="oracle-feedback" role="status"></p>
+        </section>
+      </div>
+      <p class="oracle-disclaimer">Not a prediction, a guarantee, or binding cosmic advice. The universe has not signed the paperwork.</p>
+    </section>
+    <section id="cube-department" class="cube-department hidden" aria-labelledby="cube-title">
+      <div class="cube-intro"><div class="eyebrow">BUREAU OF QUESTIONABLE CERTAINTY</div><div class="cube-emblem" aria-hidden="true">✦ ⬡ ✦</div><h1 id="cube-title">The Cube of <em>Questionable Decisions</em></h1><p>Ask a question. Roll the cube. Accept absolutely no liability.</p></div>
+      <div class="cube-layout">
+        <section class="cube-panel cube-question-panel">
+          <div class="eyebrow">FORM D-01 · PETITION TO FATE</div>
+          <h2>What troubles your magnificent little mind?</h2>
+          <label for="cube-question">Your question</label>
+          <textarea id="cube-question" rows="4" maxlength="180" placeholder="Should I do the thing... or leave it to the moon?" aria-describedby="cube-hint"></textarea>
+          <p class="hint" id="cube-hint">For harmless everyday dilemmas and gloriously unnecessary debates. Not serious life decisions.</p>
+          <button id="cube-roll" class="button accent cube-roll-button">⬡ Roll for an answer</button>
+          <p class="hint">The cube is random, not clairvoyant. It only reads what you entered when preparing your shareable card.</p>
+        </section>
+        <section class="cube-panel cube-answer-panel" aria-live="polite">
+          <div class="eyebrow">THE OFFICE OF IMPROBABLE ANSWERS</div>
+          <div class="cube-stage"><div id="cube-shape" class="cube-shape" aria-hidden="true"><div class="cube-face front">✦</div><div class="cube-face back">☾</div><div class="cube-face right">✧</div><div class="cube-face left">✶</div><div class="cube-face top">☼</div><div class="cube-face bottom">✺</div></div></div>
+          <div id="cube-placeholder"><h2>Your fate is waiting.</h2><p>The cube is pretending to review your file.</p></div>
+          <div id="cube-result" class="hidden"><div class="cube-result-label">OFFICIAL ANSWER</div><h2 id="cube-answer"></h2><p id="cube-aside"></p><div class="cube-actions"><button id="cube-copy" class="button secondary">Copy answer</button><button id="cube-download" class="button download">↓ Download answer PNG</button></div></div>
+          <p id="cube-feedback" class="oracle-feedback" role="status"></p>
+        </section>
+      </div>
+      <p class="oracle-disclaimer">The cube provides random comedy, not advice about health, safety, finances or consequential decisions. Our legal department is an ornamental toad.</p>
+    </section>
+    <footer>For creative reflection & folklore, not promises of supernatural results. ✦ Made in The Whimsical Laboratory</footer>
+  </main>
+  <dialog id="wish-dialog" class="wish-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close paper slip">×</button></form><div class="eyebrow">A NOTE, FOLDED & KEPT</div><h2>Your paper slip</h2><p id="wish-display"></p></dialog>
+  <dialog id="image-export-dialog" class="image-export-dialog" aria-labelledby="export-dialog-heading">
+    <div class="export-sheet">
+      <button id="export-dialog-close" class="export-close" type="button" aria-label="Close image preview">×</button>
+      <h2 id="export-dialog-heading">Your little relic is ready</h2>
+      <p>On iPhone, <strong>touch and hold the image</strong> to save it to Photos. The Share button may only work once this site is published on HTTPS. Tap the image to view it separately.</p>
+      <div class="export-image-wrap"><img id="export-image-preview" alt="Preview of your Pocket Arcana keepsake" /></div>
+      <div class="export-buttons"><button type="button" id="export-share" class="button accent">Share / Save to Photos</button><button type="button" id="export-download-file" class="button secondary">Download PNG to Files</button></div>
+      <p id="export-message" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <script src="export.js?v=073"></script>
+  <script src="art.js?v=073"></script>
+  <script src="script.js?v=073"></script>
+  <script src="coven.js?v=073"></script>
+  <script src="oracle.js?v=073"></script>
+  <script src="cube.js?v=073"></script>
+</body>
+</html>
